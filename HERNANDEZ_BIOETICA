@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ética en la Experimentación Biológica</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F5F0E8;
+    --ink: #1A1A2E;
+    --gold: #C9A84C;
+    --gold-light: #EDD98A;
+    --terracotta: #A0522D;
+    --sage: #4A7C59;
+    --slate: #2E4057;
+    --mist: #E8EDF2;
+    --red-accent: #8B2635;
+    --nav-h: 64px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: var(--nav-h);
+    background: rgba(26,26,46,0.96);
+    backdrop-filter: blur(12px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2.5rem;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(201,168,76,0.25);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    color: var(--gold);
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 0.25rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.4rem 0.85rem;
+    border-radius: 100px;
+    color: rgba(255,255,255,0.65);
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 400;
+    letter-spacing: 0.03em;
+    transition: all 0.25s;
+    border: 1px solid transparent;
+  }
+
+  .nav-links a:hover,
+  .nav-links a.active {
+    color: var(--gold);
+    border-color: rgba(201,168,76,0.35);
+    background: rgba(201,168,76,0.08);
+  }
+
+  .nav-num {
+    font-size: 0.65rem;
+    opacity: 0.5;
+    font-weight: 300;
+  }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: calc(var(--nav-h) + 2rem) 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+    background: var(--ink);
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 30%, rgba(201,168,76,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 80% at 20% 80%, rgba(46,64,87,0.6) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 50% at 80% 70%, rgba(139,38,53,0.15) 0%, transparent 60%);
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.05) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero-content { position: relative; z-index: 2; max-width: 760px; }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    padding: 0.4rem 1.2rem;
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 100px;
+    background: rgba(201,168,76,0.06);
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 6vw, 4.2rem);
+    line-height: 1.1;
+    color: #fff;
+    margin-bottom: 1.2rem;
+  }
+
+  .hero-title em {
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  .hero-sub {
+    font-size: 1.05rem;
+    color: rgba(255,255,255,0.55);
+    max-width: 520px;
+    line-height: 1.7;
+    margin: 0 auto 2.5rem;
+  }
+
+  .hero-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    justify-content: center;
+    margin-bottom: 3rem;
+  }
+
+  .pill {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.45rem 1rem;
+    border-radius: 100px;
+    font-size: 0.8rem;
+    font-weight: 400;
+    border: 1px solid;
+    transition: transform 0.2s;
+  }
+
+  .pill:hover { transform: translateY(-2px); }
+
+  .pill-gold { color: var(--gold-light); border-color: rgba(201,168,76,0.4); background: rgba(201,168,76,0.08); }
+  .pill-red { color: #e8808c; border-color: rgba(139,38,53,0.4); background: rgba(139,38,53,0.08); }
+  .pill-sage { color: #7ec49e; border-color: rgba(74,124,89,0.4); background: rgba(74,124,89,0.08); }
+
+  .pill-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+  }
+
+  .scroll-cue {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    color: rgba(255,255,255,0.3);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .scroll-arrow {
+    width: 24px;
+    height: 24px;
+    border-right: 1px solid rgba(255,255,255,0.2);
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    transform: rotate(45deg);
+    animation: bounce 1.8s ease-in-out infinite;
+  }
+
+  @keyframes bounce {
+    0%,100% { transform: rotate(45deg) translateY(0); }
+    50% { transform: rotate(45deg) translateY(5px); }
+  }
+
+  /* ── SECTIONS ── */
+  .section {
+    padding: 6rem 2rem;
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .section.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .section-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  /* alternating backgrounds */
+  .section:nth-child(odd) { background: var(--cream); }
+  .section:nth-child(even) { background: #FFFCF5; }
+
+  /* accent stripe */
+  .section::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+  }
+
+  .section-egypt::before { background: linear-gradient(to bottom, var(--gold), var(--terracotta)); }
+  .section-dolly::before { background: linear-gradient(to bottom, var(--sage), #2E7D52); }
+  .section-synth::before { background: linear-gradient(to bottom, var(--slate), #1565C0); }
+  .section-conclusion::before { background: linear-gradient(to bottom, var(--red-accent), var(--gold)); }
+
+  /* section number watermark */
+  .section-watermark {
+    position: absolute;
+    right: 2rem;
+    top: 3rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 9rem;
+    font-weight: 700;
+    color: rgba(0,0,0,0.04);
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  /* ── CONTENT GRID ── */
+  .content-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  @media (max-width: 768px) {
+    .content-grid { grid-template-columns: 1fr; gap: 2rem; }
+    nav .nav-logo { font-size: 0.85rem; }
+    .nav-links a span.nav-label { display: none; }
+  }
+
+  /* ── SECTION HEADER ── */
+  .section-header { margin-bottom: 2.5rem; }
+
+  .section-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 500;
+    padding: 0.3rem 0.85rem;
+    border-radius: 100px;
+    margin-bottom: 1rem;
+  }
+
+  .tag-gold { background: rgba(201,168,76,0.12); color: var(--terracotta); border: 1px solid rgba(201,168,76,0.3); }
+  .tag-sage { background: rgba(74,124,89,0.1); color: var(--sage); border: 1px solid rgba(74,124,89,0.3); }
+  .tag-slate { background: rgba(46,64,87,0.1); color: var(--slate); border: 1px solid rgba(46,64,87,0.3); }
+  .tag-red { background: rgba(139,38,53,0.1); color: var(--red-accent); border: 1px solid rgba(139,38,53,0.3); }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+    line-height: 1.2;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+  }
+
+  .section-subtitle {
+    font-size: 0.9rem;
+    color: rgba(26,26,46,0.5);
+    letter-spacing: 0.05em;
+  }
+
+  /* ── CARDS ── */
+  .info-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 1.75rem;
+    border: 1px solid rgba(0,0,0,0.07);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .info-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+  }
+
+  .card-accent {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+
+  .accent-gold { background: linear-gradient(90deg, var(--gold), var(--terracotta)); }
+  .accent-sage { background: linear-gradient(90deg, var(--sage), #1B5E20); }
+  .accent-slate { background: linear-gradient(90deg, var(--slate), #0D47A1); }
+  .accent-red { background: linear-gradient(90deg, var(--red-accent), var(--gold)); }
+
+  .card-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+    font-size: 1.3rem;
+  }
+
+  .icon-gold { background: rgba(201,168,76,0.12); }
+  .icon-red { background: rgba(139,38,53,0.1); }
+  .icon-sage { background: rgba(74,124,89,0.1); }
+  .icon-slate { background: rgba(46,64,87,0.1); }
+
+  .card-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: rgba(26,26,46,0.4);
+    margin-bottom: 0.5rem;
+  }
+
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    color: var(--ink);
+    margin-bottom: 0.75rem;
+  }
+
+  .card-body {
+    font-size: 0.88rem;
+    line-height: 1.75;
+    color: rgba(26,26,46,0.72);
+  }
+
+  /* ── VISUAL PANEL ── */
+  .visual-panel {
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+    min-height: 380px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+
+  .vp-bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+  }
+
+  .vp-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(26,26,46,0.9) 0%, rgba(26,26,46,0.3) 60%, transparent 100%);
+  }
+
+  .vp-content {
+    position: relative;
+    z-index: 2;
+    padding: 2rem;
+    color: #fff;
+  }
+
+  .vp-date {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+
+  .vp-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    line-height: 1.3;
+    margin-bottom: 0.6rem;
+  }
+
+  .vp-desc {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.6;
+  }
+
+  /* ── SVG ILLUSTRATION PANELS ── */
+  .svg-panel {
+    border-radius: 20px;
+    overflow: hidden;
+    background: var(--ink);
+    min-height: 340px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .svg-panel svg {
+    width: 100%;
+    height: auto;
+    max-height: 380px;
+  }
+
+  /* ── TIMELINE ── */
+  .timeline {
+    position: relative;
+    padding-left: 1.5rem;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 6px;
+    top: 8px;
+    bottom: 8px;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+  }
+
+  .timeline-item {
+    position: relative;
+    padding-bottom: 1.5rem;
+    padding-left: 1rem;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -1.5rem;
+    top: 7px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--gold);
+    border: 2px solid var(--cream);
+  }
+
+  .timeline-year {
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 0.2rem;
+  }
+
+  .timeline-text {
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: rgba(26,26,46,0.72);
+  }
+
+  /* ── STATS ROW ── */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+
+  .stat-card {
+    background: #fff;
+    border: 1px solid rgba(0,0,0,0.07);
+    border-radius: 12px;
+    padding: 1.1rem;
+    text-align: center;
+    transition: transform 0.25s;
+  }
+
+  .stat-card:hover { transform: translateY(-2px); }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: var(--ink);
+    line-height: 1;
+    margin-bottom: 0.35rem;
+  }
+
+  .stat-label {
+    font-size: 0.72rem;
+    color: rgba(26,26,46,0.5);
+    letter-spacing: 0.05em;
+    line-height: 1.4;
+  }
+
+  /* ── CONCLUSION ── */
+  .section-conclusion {
+    background: var(--ink) !important;
+    color: #fff;
+  }
+
+  .section-conclusion .section-watermark { color: rgba(255,255,255,0.03); }
+
+  .conclusion-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    line-height: 1.7;
+    color: rgba(255,255,255,0.9);
+    border-left: 3px solid var(--gold);
+    padding-left: 1.75rem;
+    margin: 2rem 0;
+  }
+
+  .conclusion-body {
+    font-size: 0.95rem;
+    line-height: 1.85;
+    color: rgba(255,255,255,0.65);
+  }
+
+  .principle-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .principle-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 14px;
+    padding: 1.4rem;
+    transition: background 0.3s;
+  }
+
+  .principle-card:hover { background: rgba(255,255,255,0.08); }
+
+  .principle-icon { font-size: 1.5rem; margin-bottom: 0.75rem; }
+
+  .principle-title {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--gold);
+    margin-bottom: 0.4rem;
+    letter-spacing: 0.04em;
+  }
+
+  .principle-text {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.6;
+  }
+
+  /* ── DIVIDER ── */
+  .section-divider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 3rem 0;
+    opacity: 0.2;
+  }
+
+  .divider-line { flex: 1; height: 1px; background: currentColor; }
+  .divider-diamond {
+    width: 8px;
+    height: 8px;
+    background: var(--gold);
+    transform: rotate(45deg);
+    opacity: 0.6;
+  }
+
+  /* ── BADGE TAG ── */
+  .ethical-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: rgba(139,38,53,0.08);
+    border: 1px solid rgba(139,38,53,0.2);
+    color: var(--red-accent);
+    font-size: 0.73rem;
+    padding: 0.3rem 0.7rem;
+    border-radius: 100px;
+    margin-bottom: 0.85rem;
+  }
+
+  .learning-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: rgba(74,124,89,0.08);
+    border: 1px solid rgba(74,124,89,0.2);
+    color: var(--sage);
+    font-size: 0.73rem;
+    padding: 0.3rem 0.7rem;
+    border-radius: 100px;
+    margin-bottom: 0.85rem;
+  }
+
+  /* ── PROGRESS BAR ── */
+  .reading-bar {
+    position: fixed;
+    top: var(--nav-h);
+    left: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), var(--terracotta));
+    width: 0%;
+    z-index: 999;
+    transition: width 0.1s linear;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #0F0F1E;
+    padding: 2rem;
+    text-align: center;
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.25);
+    border-top: 1px solid rgba(201,168,76,0.12);
+  }
+
+  footer span { color: var(--gold); opacity: 0.6; }
+</style>
+</head>
+<body>
+
+<div class="reading-bar" id="readingBar"></div>
+
+<nav>
+  <div class="nav-logo">Ética &amp; Ciencia</div>
+  <ul class="nav-links">
+    <li><a href="#egipto"><span class="nav-num">01</span> <span class="nav-label">Egipto</span></a></li>
+    <li><a href="#dolly"><span class="nav-num">02</span> <span class="nav-label">Dolly</span></a></li>
+    <li><a href="#sintetica"><span class="nav-num">03</span> <span class="nav-label">Sintética</span></a></li>
+    <li><a href="#conclusion"><span class="nav-num">04</span> <span class="nav-label">Reflexión</span></a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <span style="width:6px;height:6px;border-radius:50%;background:var(--gold);display:inline-block"></span>
+      Infografía Interactiva · Biología &amp; Ética
+    </div>
+    <div style="display:inline-flex;align-items:center;gap:0.5rem;font-size:0.75rem;color:rgba(255,255,255,0.38);letter-spacing:0.08em;margin-bottom:1.1rem;">
+      <span style="width:18px;height:1px;background:rgba(255,255,255,0.2);display:inline-block"></span>
+      Autor: Pablo Vinicio Hernández
+      <span style="width:18px;height:1px;background:rgba(255,255,255,0.2);display:inline-block"></span>
+    </div>
+    <h1 class="hero-title">La <em>Frontera</em> entre<br>Ciencia y Conciencia</h1>
+    <p class="hero-sub">Un recorrido por tres hitos de la experimentación biológica que pusieron a prueba los límites de lo éticamente permisible.</p>
+    <div class="hero-pills">
+      <div class="pill pill-gold"><span class="pill-dot" style="background:var(--gold-light)"></span>Antiguo Egipto &amp; Alejandría</div>
+      <div class="pill pill-sage"><span class="pill-dot" style="background:#7ec49e"></span>La Oveja Dolly · 1996</div>
+      <div class="pill pill-red"><span class="pill-dot" style="background:#e8808c"></span>Biología Sintética · Actualidad</div>
+    </div>
+    <div class="scroll-cue">
+      <span>Explorar</span>
+      <div class="scroll-arrow"></div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 1 · EGYPT -->
+<section id="egipto" class="section section-egypt">
+  <div class="section-watermark">01</div>
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-tag tag-gold">3000 a.C. — 280 a.C.</div>
+      <h2 class="section-title">Experimentación en el<br>Antiguo Egipto y Alejandría</h2>
+      <p class="section-subtitle">Momificación · Disección humana · Los primeros anatomistas</p>
+    </div>
+
+    <div class="content-grid">
+      <!-- Left: cards -->
+      <div style="display:flex;flex-direction:column;gap:1.25rem;">
+
+        <div class="info-card">
+          <div class="card-accent accent-gold"></div>
+          <div class="card-icon icon-gold">🏺</div>
+          <div class="card-label">¿Qué ocurrió?</div>
+          <div class="card-title">Momificación y disección en Alejandría</div>
+          <div class="card-body">
+            Los antiguos egipcios practicaban la momificación desde alrededor del 3000 a.C., extrayendo órganos internos para preservarlos en vasos canopos. Más tarde, en la Gran Biblioteca de Alejandría (siglo III a.C.), el médico griego <strong>Herófilo de Calcedonia</strong> realizó disecciones sistemáticas del cuerpo humano —y según algunas fuentes, también vivisecciones en prisioneros condenados— para comprender la anatomía real en lugar de especular sobre ella. Sus hallazgos sobre el cerebro, los nervios y el sistema reproductor sentaron las bases de la medicina occidental.
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div class="card-accent accent-gold"></div>
+          <div class="card-icon icon-red">⚖️</div>
+          <div class="ethical-badge">⚠ Principio ético vulnerado</div>
+          <div class="card-title">Falta de consentimiento y profanación del cuerpo</div>
+          <div class="card-body">
+            En la cultura egipcia, la integridad del cuerpo era sagrada para la vida en el más allá. Las disecciones en Alejandría se realizaron sobre personas que no podían consentir —condenados, esclavos, enemigos—, sin ningún marco de protección para los sujetos. La vivisección representó la forma más extrema de esta vulneración: el uso del sufrimiento ajeno como herramienta de conocimiento.
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div class="card-accent accent-gold"></div>
+          <div class="card-icon icon-sage">🌱</div>
+          <div class="learning-badge">✓ Aprendizaje histórico</div>
+          <div class="card-title">El fundamento del conocimiento anatómico empírico</div>
+          <div class="card-body">
+            A pesar del contexto éticamente inaceptable, los descubrimientos de Herófilo y sus contemporáneos establecieron el método empírico en medicina: observar, diseccionar, registrar. Ese conocimiento sobrevivió siglos y formó la base sobre la que trabajaron Galeno, Vesalio y los anatomistas del Renacimiento. La pregunta que nos deja es: ¿puede el conocimiento obtenido de forma inmoral ser usado sin perpetuar esa inmoralidad?
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Right: visual -->
+      <div style="display:flex;flex-direction:column;gap:1.25rem;">
+
+        <!-- SVG Illustration -->
+        <div class="svg-panel">
+          <svg viewBox="0 0 420 320" xmlns="http://www.w3.org/2000/svg" aria-label="Ilustración del Antiguo Egipto">
+            <!-- sky / background -->
+            <defs>
+              <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#1A1A2E"/>
+                <stop offset="100%" stop-color="#2E1A0E"/>
+              </linearGradient>
+              <linearGradient id="sandGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#C9A84C"/>
+                <stop offset="100%" stop-color="#8B6914"/>
+              </linearGradient>
+            </defs>
+            <rect width="420" height="320" fill="url(#skyGrad)"/>
+            <!-- stars -->
+            <circle cx="30" cy="25" r="1" fill="#fff" opacity="0.6"/>
+            <circle cx="80" cy="15" r="1.5" fill="#fff" opacity="0.5"/>
+            <circle cx="150" cy="30" r="1" fill="#fff" opacity="0.7"/>
+            <circle cx="230" cy="10" r="1" fill="#fff" opacity="0.4"/>
+            <circle cx="310" cy="22" r="1.2" fill="#fff" opacity="0.6"/>
+            <circle cx="380" cy="35" r="1" fill="#fff" opacity="0.5"/>
+            <circle cx="60" cy="55" r="0.8" fill="#fff" opacity="0.4"/>
+            <circle cx="180" cy="48" r="1" fill="#fff" opacity="0.5"/>
+            <circle cx="350" cy="50" r="1.2" fill="#fff" opacity="0.6"/>
+            <!-- moon crescent -->
+            <circle cx="370" cy="28" r="12" fill="#EDD98A" opacity="0.9"/>
+            <circle cx="376" cy="24" r="10" fill="#2E1A0E"/>
+            <!-- sand dune -->
+            <ellipse cx="210" cy="290" rx="260" ry="60" fill="url(#sandGrad)" opacity="0.5"/>
+            <!-- pyramid 1 (big) -->
+            <polygon points="120,220 210,90 300,220" fill="#C9A84C" opacity="0.9"/>
+            <polygon points="210,90 300,220 300,220" fill="#A07830" opacity="0.6"/>
+            <!-- pyramid shine lines -->
+            <line x1="210" y1="90" x2="260" y2="160" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+            <!-- pyramid 2 (small left) -->
+            <polygon points="30,220 80,140 130,220" fill="#B8922A" opacity="0.7"/>
+            <polygon points="80,140 130,220 130,220" fill="#8B6914" opacity="0.5"/>
+            <!-- pyramid 3 (small right) -->
+            <polygon points="290,220 330,160 370,220" fill="#B8922A" opacity="0.6"/>
+            <!-- ground line -->
+            <line x1="0" y1="222" x2="420" y2="222" stroke="rgba(201,168,76,0.3)" stroke-width="0.5"/>
+            <!-- sarcophagus / mummy silhouette -->
+            <rect x="175" y="238" width="70" height="70" rx="35" fill="#2E1A0E" stroke="#C9A84C" stroke-width="1.5" opacity="0.9"/>
+            <rect x="185" y="248" width="50" height="52" rx="25" fill="#1A1A2E" stroke="#C9A84C" stroke-width="0.5" opacity="0.8"/>
+            <!-- decorative lines on sarcophagus -->
+            <line x1="210" y1="255" x2="210" y2="295" stroke="#C9A84C" stroke-width="0.5" opacity="0.5"/>
+            <line x1="198" y1="265" x2="222" y2="265" stroke="#C9A84C" stroke-width="0.5" opacity="0.5"/>
+            <line x1="198" y1="275" x2="222" y2="275" stroke="#C9A84C" stroke-width="0.5" opacity="0.5"/>
+            <!-- canopic jar -->
+            <rect x="305" y="255" width="22" height="35" rx="4" fill="#8B6914" opacity="0.8"/>
+            <circle cx="316" cy="252" r="10" fill="#A07830" opacity="0.8"/>
+            <circle cx="316" cy="252" r="6" fill="#1A1A2E" opacity="0.6"/>
+            <!-- caption -->
+            <text x="210" y="314" text-anchor="middle" fill="rgba(201,168,76,0.6)" font-size="9" font-family="DM Sans, sans-serif" letter-spacing="2">ALEJANDRÍA · SIGLO III A.C.</text>
+          </svg>
+        </div>
+
+        <!-- Timeline -->
+        <div class="info-card">
+          <div class="card-accent accent-gold"></div>
+          <div class="card-label">Línea del tiempo</div>
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-year">~3000 a.C.</div>
+              <div class="timeline-text">Los egipcios desarrollan técnicas de momificación con extracción de órganos. Primeras observaciones internas del cuerpo humano.</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-year">~280 a.C.</div>
+              <div class="timeline-text">Herófilo de Calcedonia practica disecciones sistemáticas en Alejandría. Describe el cerebro como sede del pensamiento.</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-year">~250 a.C.</div>
+              <div class="timeline-text">Erasístrato estudia los vasos sanguíneos y los nervios. El conocimiento anatómico se sistematiza por primera vez en la historia.</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-num" style="color:var(--terracotta)">~3000</div>
+        <div class="stat-label">años antes de Cristo: inicio de la momificación</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" style="color:var(--gold)">700+</div>
+        <div class="stat-label">disecciones documentadas por Herófilo</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" style="color:var(--sage)">0</div>
+        <div class="stat-label">individuos que consintieron en los experimentos</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 2 · DOLLY -->
+<section id="dolly" class="section section-dolly">
+  <div class="section-watermark">02</div>
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-tag tag-sage">1996 · Edimburgo, Escocia</div>
+      <h2 class="section-title">La Oveja Dolly:<br>El primer mamífero clonado</h2>
+      <p class="section-subtitle">Transferencia nuclear de células somáticas · Ian Wilmut · Roslin Institute</p>
+    </div>
+
+    <div class="content-grid">
+      <!-- Left: visual -->
+      <div style="display:flex;flex-direction:column;gap:1.25rem;">
+
+        <!-- SVG cloning diagram -->
+        <div class="svg-panel">
+          <svg viewBox="0 0 420 340" xmlns="http://www.w3.org/2000/svg" aria-label="Diagrama del proceso de clonación de Dolly">
+            <defs>
+              <linearGradient id="cellGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#1A3A2A"/>
+                <stop offset="100%" stop-color="#0D2418"/>
+              </linearGradient>
+              <linearGradient id="glowGreen" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#4A7C59" stop-opacity="0.3"/>
+                <stop offset="100%" stop-color="#1A1A2E" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <rect width="420" height="340" fill="#0D1F16"/>
+            <!-- glow background -->
+            <ellipse cx="210" cy="170" rx="180" ry="140" fill="url(#glowGreen)"/>
+            <!-- grid dots -->
+            <pattern id="dots" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+              <circle cx="10" cy="10" r="0.8" fill="rgba(74,124,89,0.25)"/>
+            </pattern>
+            <rect width="420" height="340" fill="url(#dots)"/>
+
+            <!-- Step labels at top -->
+            <text x="60" y="32" text-anchor="middle" fill="#4A7C59" font-size="8" font-family="DM Sans,sans-serif" letter-spacing="1.5" opacity="0.8">DONANTE</text>
+            <text x="210" y="32" text-anchor="middle" fill="#4A7C59" font-size="8" font-family="DM Sans,sans-serif" letter-spacing="1.5" opacity="0.8">FUSIÓN</text>
+            <text x="360" y="32" text-anchor="middle" fill="#4A7C59" font-size="8" font-family="DM Sans,sans-serif" letter-spacing="1.5" opacity="0.8">RESULTADO</text>
+
+            <!-- Donor sheep (left) -->
+            <!-- body -->
+            <ellipse cx="60" cy="100" rx="32" ry="22" fill="#4A7C59" opacity="0.7"/>
+            <!-- head -->
+            <circle cx="88" cy="92" r="14" fill="#4A7C59" opacity="0.8"/>
+            <!-- legs -->
+            <line x1="40" y1="120" x2="36" y2="145" stroke="#4A7C59" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+            <line x1="55" y1="122" x2="52" y2="147" stroke="#4A7C59" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+            <line x1="70" y1="122" x2="70" y2="147" stroke="#4A7C59" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+            <line x1="82" y1="118" x2="84" y2="145" stroke="#4A7C59" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+            <!-- eye -->
+            <circle cx="92" cy="90" r="2.5" fill="#0D2418"/>
+            <!-- ear -->
+            <ellipse cx="80" cy="83" rx="5" ry="8" fill="#3A6047" opacity="0.8" transform="rotate(-20,80,83)"/>
+            <!-- nucleus extracted -->
+            <circle cx="60" cy="170" r="12" fill="none" stroke="#4A7C59" stroke-width="1" stroke-dasharray="3,2" opacity="0.7"/>
+            <circle cx="60" cy="170" r="7" fill="#2E7D52" opacity="0.8"/>
+            <text x="60" y="192" text-anchor="middle" fill="rgba(74,124,89,0.7)" font-size="8" font-family="DM Sans,sans-serif">núcleo</text>
+
+            <!-- Arrow right -->
+            <line x1="80" y1="170" x2="130" y2="170" stroke="#4A7C59" stroke-width="1" marker-end="url(#arr2)" opacity="0.6"/>
+            <defs><marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 2L8 5L2 8" fill="none" stroke="#4A7C59" stroke-width="1.5" stroke-linecap="round"/></marker></defs>
+
+            <!-- Egg cell (center) -->
+            <circle cx="210" cy="170" rx="38" ry="38" r="38" fill="none" stroke="#4A7C59" stroke-width="1.5" opacity="0.5"/>
+            <circle cx="210" cy="170" r="30" fill="#0D2418" opacity="0.9"/>
+            <circle cx="210" cy="170" r="14" fill="#2E7D52" opacity="0.7"/>
+            <!-- electric fusion lines -->
+            <line x1="188" y1="148" x2="200" y2="165" stroke="#7ec49e" stroke-width="0.8" opacity="0.6"/>
+            <line x1="232" y1="148" x2="220" y2="165" stroke="#7ec49e" stroke-width="0.8" opacity="0.6"/>
+            <line x1="188" y1="192" x2="200" y2="176" stroke="#7ec49e" stroke-width="0.8" opacity="0.6"/>
+            <line x1="232" y1="192" x2="220" y2="176" stroke="#7ec49e" stroke-width="0.8" opacity="0.6"/>
+            <text x="210" y="222" text-anchor="middle" fill="rgba(74,124,89,0.7)" font-size="8" font-family="DM Sans,sans-serif">fusión eléctrica</text>
+
+            <!-- Arrow right -->
+            <line x1="258" y1="170" x2="308" y2="170" stroke="#4A7C59" stroke-width="1" marker-end="url(#arr2)" opacity="0.6"/>
+
+            <!-- Dolly (right) -->
+            <ellipse cx="358" cy="100" rx="32" ry="22" fill="#2E7D52" opacity="0.85"/>
+            <circle cx="386" cy="92" r="14" fill="#2E7D52" opacity="0.9"/>
+            <line x1="338" y1="120" x2="334" y2="145" stroke="#2E7D52" stroke-width="4" stroke-linecap="round" opacity="0.85"/>
+            <line x1="353" y1="122" x2="350" y2="147" stroke="#2E7D52" stroke-width="4" stroke-linecap="round" opacity="0.85"/>
+            <line x1="368" y1="122" x2="368" y2="147" stroke="#2E7D52" stroke-width="4" stroke-linecap="round" opacity="0.85"/>
+            <line x1="380" y1="118" x2="382" y2="145" stroke="#2E7D52" stroke-width="4" stroke-linecap="round" opacity="0.85"/>
+            <circle cx="390" cy="90" r="2.5" fill="#0D2418"/>
+            <ellipse cx="378" cy="83" rx="5" ry="8" fill="#1B5E20" opacity="0.8" transform="rotate(-20,378,83)"/>
+            <!-- star / clone indicator -->
+            <text x="360" y="68" text-anchor="middle" fill="#7ec49e" font-size="14" opacity="0.9">✦</text>
+            <text x="360" y="165" text-anchor="middle" fill="#7ec49e" font-size="9" font-family="DM Sans,sans-serif" font-weight="500">DOLLY</text>
+            <text x="360" y="178" text-anchor="middle" fill="rgba(126,196,158,0.5)" font-size="7" font-family="DM Sans,sans-serif">clon genético</text>
+
+            <!-- bottom label -->
+            <text x="210" y="310" text-anchor="middle" fill="rgba(74,124,89,0.5)" font-size="9" font-family="DM Sans, sans-serif" letter-spacing="2">TRANSFERENCIA NUCLEAR · TNCS</text>
+
+            <!-- separator line -->
+            <line x1="20" y1="240" x2="400" y2="240" stroke="rgba(74,124,89,0.15)" stroke-width="0.5"/>
+
+            <!-- bottom facts -->
+            <text x="80" y="260" text-anchor="middle" fill="rgba(126,196,158,0.7)" font-size="9" font-family="DM Sans,sans-serif">277</text>
+            <text x="80" y="272" text-anchor="middle" fill="rgba(74,124,89,0.5)" font-size="7" font-family="DM Sans,sans-serif">intentos fallidos</text>
+
+            <text x="210" y="260" text-anchor="middle" fill="rgba(126,196,158,0.7)" font-size="9" font-family="DM Sans,sans-serif">1996</text>
+            <text x="210" y="272" text-anchor="middle" fill="rgba(74,124,89,0.5)" font-size="7" font-family="DM Sans,sans-serif">nacimiento de Dolly</text>
+
+            <text x="340" y="260" text-anchor="middle" fill="rgba(126,196,158,0.7)" font-size="9" font-family="DM Sans,sans-serif">6 años</text>
+            <text x="340" y="272" text-anchor="middle" fill="rgba(74,124,89,0.5)" font-size="7" font-family="DM Sans,sans-serif">vida útil (mitad normal)</text>
+          </svg>
+        </div>
+
+      </div>
+
+      <!-- Right: cards -->
+      <div style="display:flex;flex-direction:column;gap:1.25rem;">
+
+        <div class="info-card">
+          <div class="card-accent accent-sage"></div>
+          <div class="card-icon icon-sage">🧬</div>
+          <div class="card-label">¿Qué ocurrió?</div>
+          <div class="card-title">Transferencia nuclear de células somáticas</div>
+          <div class="card-body">
+            En 1996, científicos del Instituto Roslin en Escocia, liderados por Ian Wilmut, lograron el primer clon de un mamífero adulto: la oveja Dolly. El proceso consistió en extraer el núcleo de una célula mamaria de una oveja adulta (célula somática, ya diferenciada) e insertarlo en un óvulo al que se había vaciado su propio núcleo. Mediante fusión eléctrica, ambas células se unieron, y el embrión resultante fue implantado en una madre subrogada. Dolly nació el 5 de julio de 1996, siendo genéticamente idéntica a la oveja donante del núcleo, no a la madre portadora.
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div class="card-accent accent-sage"></div>
+          <div class="card-icon icon-red">⚖️</div>
+          <div class="ethical-badge">⚠ Principio ético vulnerado</div>
+          <div class="card-title">Instrumentalización de la vida animal y riesgos biológicos</div>
+          <div class="card-body">
+            Para obtener a Dolly fueron necesarios 277 intentos fallidos, lo que implicó el sacrificio de cientos de embriones y óvulos animales. Dolly envejeció prematuramente y fue sacrificada a los 6 años —la mitad de la vida media de una oveja—, posiblemente a causa de su origen clónico. Más allá del sufrimiento animal, el experimento abrió un debate global sobre si la misma técnica podría aplicarse a humanos, con implicaciones para la dignidad, la identidad personal y la instrumentalización de la vida.
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div class="card-accent accent-sage"></div>
+          <div class="card-icon icon-sage">🌱</div>
+          <div class="learning-badge">✓ Aprendizaje científico</div>
+          <div class="card-title">La reversibilidad de la diferenciación celular</div>
+          <div class="card-body">
+            El hallazgo más revolucionario de Dolly fue demostrar que una célula ya especializada (diferenciada) puede ser "reprogramada" para convertirse en cualquier tipo celular. Este principio fue la base conceptual para el desarrollo posterior de las células madre pluripotentes inducidas (iPSC), premiadas con el Nobel de Medicina en 2012, y que tienen potencial terapéutico enorme sin necesidad de clonar organismos completos.
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 3 · SYNTHETIC BIOLOGY -->
+<section id="sintetica" class="section section-synth">
+  <div class="section-watermark">03</div>
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-tag tag-slate">2020s · Era CRISPR</div>
+      <h2 class="section-title">Biología Sintética<br>y Animales Extintos</h2>
+      <p class="section-subtitle">CRISPR-Cas9 · Lobo Terrible · De-extinction · Colossal Biosciences</p>
+    </div>
+
+    <div class="content-grid">
+      <!-- Left: cards -->
+      <div style="display:flex;flex-direction:column;gap:1.25rem;">
+
+        <div class="info-card">
+          <div class="card-accent accent-slate"></div>
+          <div class="card-icon icon-slate">🧪</div>
+          <div class="card-label">¿Qué ocurrió?</div>
+          <div class="card-title">CRISPR y la edición de especies extintas</div>
+          <div class="card-body">
+            La tecnología CRISPR-Cas9, que actúa como unas "tijeras moleculares" capaces de cortar y reemplazar secuencias de ADN con precisión, ha permitido a empresas como <strong>Colossal Biosciences</strong> lanzar proyectos de "de-extinción". En 2023 anunciaron avances hacia la reintroducción del <em>lobo terrible</em> (<em>Aenocyon dirus</em>), extinto hace ~10.000 años, mediante la edición del genoma del lobo gris actual con rasgos del lobo terrible secuenciados desde fósiles. En paralelo, se trabaja en el mamut lanudo y el tilacino (tigre de Tasmania).
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div class="card-accent accent-slate"></div>
+          <div class="card-icon icon-red">⚖️</div>
+          <div class="ethical-badge">⚠ Principio ético vulnerado</div>
+          <div class="card-title">Alteración del equilibrio ecológico</div>
+          <div class="card-body">
+            Reintroducir un depredador extinto en un ecosistema que evolucionó durante 10.000 años sin él representa un experimento ecológico de consecuencias impredecibles. Los nichos que ocupaba el lobo terrible ya están cubiertos por otras especies. Además, los "animales de-extintos" son híbridos genéticos, no copias exactas; su comportamiento, fisiología y necesidades son desconocidos. La "soberbia biotecnológica" —actuar sin comprender plenamente las consecuencias— es el riesgo ético central de esta frontera.
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div class="card-accent accent-slate"></div>
+          <div class="card-icon icon-sage">🌱</div>
+          <div class="learning-badge">✓ Potencial y límites</div>
+          <div class="card-title">Rescate genético vs. soberbia biotecnológica</div>
+          <div class="card-body">
+            Las mismas herramientas que intentan traer de vuelta al lobo terrible pueden usarse para salvar especies <em>en peligro de extinción por acción humana</em>: el rescate genético de poblaciones con baja diversidad, la criopreservación de gametos, o la corrección de enfermedades genéticas en animales amenazados. La pregunta ética es de dirección: ¿usamos el poder de la biología sintética para enmendar nuestro daño actual, o para satisfacer una ambición de "recrear el pasado" con riesgos ecológicos inciertos?
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Right: SVG -->
+      <div style="display:flex;flex-direction:column;gap:1.25rem;">
+
+        <div class="svg-panel" style="background:#050D1A;">
+          <svg viewBox="0 0 420 380" xmlns="http://www.w3.org/2000/svg" aria-label="Visualización de edición genética CRISPR y de-extinción">
+            <defs>
+              <linearGradient id="dnaGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#1565C0" stop-opacity="0.4"/>
+                <stop offset="100%" stop-color="#050D1A" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <rect width="420" height="380" fill="#050D1A"/>
+            <rect width="420" height="380" fill="url(#dnaGrad)"/>
+
+            <!-- DNA double helix (stylized) -->
+            <!-- Left strand -->
+            <path d="M100 40 C120 60 80 80 100 100 C120 120 80 140 100 160 C120 180 80 200 100 220 C120 240 80 260 100 280" fill="none" stroke="#1565C0" stroke-width="2" opacity="0.7"/>
+            <!-- Right strand -->
+            <path d="M140 40 C120 60 160 80 140 100 C120 120 160 140 140 160 C120 180 160 200 140 220 C120 240 160 260 140 280" fill="none" stroke="#1565C0" stroke-width="2" opacity="0.7"/>
+            <!-- Rungs -->
+            <line x1="100" y1="40" x2="140" y2="40" stroke="#378ADD" stroke-width="1.5" opacity="0.5"/>
+            <line x1="120" y1="60" x2="120" y2="60" stroke="#378ADD" stroke-width="1.5" opacity="0.5"/>
+            <line x1="100" y1="80" x2="140" y2="80" stroke="#378ADD" stroke-width="1.5" opacity="0.5"/>
+            <line x1="120" y1="100" x2="120" y2="100" stroke="#378ADD" stroke-width="1.5" opacity="0.5"/>
+            <line x1="100" y1="120" x2="140" y2="120" stroke="#378ADD" stroke-width="1.5" opacity="0.5"/>
+            <line x1="100" y1="160" x2="140" y2="160" stroke="#E24B4A" stroke-width="2" opacity="0.9"/>
+            <line x1="100" y1="200" x2="140" y2="200" stroke="#378ADD" stroke-width="1.5" opacity="0.5"/>
+            <line x1="100" y1="240" x2="140" y2="240" stroke="#378ADD" stroke-width="1.5" opacity="0.5"/>
+            <line x1="100" y1="280" x2="140" y2="280" stroke="#378ADD" stroke-width="1.5" opacity="0.5"/>
+
+            <!-- CRISPR scissors at cut point -->
+            <circle cx="120" cy="160" r="18" fill="rgba(226,75,74,0.1)" stroke="#E24B4A" stroke-width="1" stroke-dasharray="3,2"/>
+            <!-- scissors icon simplified -->
+            <circle cx="113" cy="155" r="4" fill="none" stroke="#E24B4A" stroke-width="1.5"/>
+            <circle cx="127" cy="155" r="4" fill="none" stroke="#E24B4A" stroke-width="1.5"/>
+            <line x1="115" y1="158" x2="125" y2="163" stroke="#E24B4A" stroke-width="1.5"/>
+            <line x1="125" y1="158" x2="115" y2="163" stroke="#E24B4A" stroke-width="1.5"/>
+
+            <text x="148" y="163" fill="#E24B4A" font-size="8" font-family="DM Sans,sans-serif" opacity="0.9">CRISPR-Cas9</text>
+
+            <!-- Right side: extinction timeline -->
+            <text x="220" y="45" fill="rgba(55,138,221,0.8)" font-size="8" font-family="DM Sans,sans-serif" letter-spacing="2">LÍNEA DE EXTINCIÓN</text>
+
+            <!-- Timeline vertical -->
+            <line x1="240" y1="60" x2="240" y2="300" stroke="rgba(55,138,221,0.2)" stroke-width="1"/>
+
+            <!-- Events -->
+            <!-- 10000 BC -->
+            <circle cx="240" cy="80" r="6" fill="#E24B4A" opacity="0.8"/>
+            <text x="255" y="84" fill="rgba(226,75,74,0.9)" font-size="9" font-family="DM Sans,sans-serif" font-weight="500">~10,000 a.C.</text>
+            <text x="255" y="96" fill="rgba(255,255,255,0.35)" font-size="7.5" font-family="DM Sans,sans-serif">Lobo terrible se extingue</text>
+
+            <!-- 1936 -->
+            <circle cx="240" cy="145" r="6" fill="#E24B4A" opacity="0.7"/>
+            <text x="255" y="149" fill="rgba(226,75,74,0.9)" font-size="9" font-family="DM Sans,sans-serif" font-weight="500">1936</text>
+            <text x="255" y="161" fill="rgba(255,255,255,0.35)" font-size="7.5" font-family="DM Sans,sans-serif">Tilacino: última muerte registrada</text>
+
+            <!-- 2003 -->
+            <circle cx="240" cy="195" r="6" fill="#378ADD" opacity="0.8"/>
+            <text x="255" y="199" fill="rgba(55,138,221,0.9)" font-size="9" font-family="DM Sans,sans-serif" font-weight="500">2003</text>
+            <text x="255" y="211" fill="rgba(255,255,255,0.35)" font-size="7.5" font-family="DM Sans,sans-serif">CRISPR: primer uso en células humanas</text>
+
+            <!-- 2023 -->
+            <circle cx="240" cy="250" r="7" fill="#4A7C59" opacity="0.9"/>
+            <text x="255" y="254" fill="rgba(74,196,120,0.9)" font-size="9" font-family="DM Sans,sans-serif" font-weight="500">2023</text>
+            <text x="255" y="266" fill="rgba(255,255,255,0.35)" font-size="7.5" font-family="DM Sans,sans-serif">Colossal: avances en lobo terrible</text>
+
+            <!-- Future -->
+            <circle cx="240" cy="295" r="6" fill="none" stroke="rgba(55,138,221,0.4)" stroke-width="1" stroke-dasharray="2,2"/>
+            <text x="255" y="299" fill="rgba(55,138,221,0.5)" font-size="9" font-family="DM Sans,sans-serif">¿Futuro?</text>
+            <text x="255" y="311" fill="rgba(255,255,255,0.2)" font-size="7.5" font-family="DM Sans,sans-serif">Reintroducción al ecosistema</text>
+
+            <!-- wolf silhouette (bottom left) -->
+            <!-- simplified wolf head outline -->
+            <path d="M30,330 L50,300 L60,295 L70,300 L75,310 L65,315 L70,325 L55,320 L50,330 Z" fill="rgba(55,138,221,0.15)" stroke="rgba(55,138,221,0.4)" stroke-width="0.8"/>
+            <circle cx="65" cy="303" r="2" fill="rgba(55,138,221,0.5)"/>
+            <!-- ear spike -->
+            <path d="M62,296 L60,285 L68,293" fill="rgba(55,138,221,0.2)" stroke="rgba(55,138,221,0.4)" stroke-width="0.8"/>
+            <text x="55" y="350" text-anchor="middle" fill="rgba(55,138,221,0.35)" font-size="7" font-family="DM Sans,sans-serif">Aenocyon dirus</text>
+            <text x="55" y="360" text-anchor="middle" fill="rgba(55,138,221,0.25)" font-size="6" font-family="DM Sans,sans-serif">extinto ~10,000 a.C.</text>
+
+            <!-- footer -->
+            <text x="210" y="378" text-anchor="middle" fill="rgba(55,138,221,0.25)" font-size="8" font-family="DM Sans,sans-serif" letter-spacing="2">BIOLOGÍA SINTÉTICA · ERA CRISPR</text>
+          </svg>
+        </div>
+
+        <div class="info-card">
+          <div class="card-accent accent-slate"></div>
+          <div class="card-label">Aplicación ética propuesta</div>
+          <div class="card-title">Rescate genético de especies amenazadas</div>
+          <div class="card-body" style="font-size:0.85rem;">
+            En lugar de "revivir el pasado", la biología sintética puede dirigirse a <strong>corregir el daño humano presente</strong>: restaurar la diversidad genética de poblaciones en peligro crítico —rinoceronte blanco del norte, vaquita marina, cóndor de California— mediante edición genómica controlada y bancos criogénicos. Esta aplicación no altera ecosistemas equilibrados, sino que repara los desequilibrios que nosotros mismos causamos.
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 4 · CONCLUSION -->
+<section id="conclusion" class="section section-conclusion">
+  <div class="section-watermark">04</div>
+  <div class="section-inner">
+
+    <div class="section-header">
+      <div class="section-tag tag-red" style="background:rgba(201,168,76,0.1);color:var(--gold);border-color:rgba(201,168,76,0.3);">Reflexión Final</div>
+      <h2 class="section-title" style="color:#fff;">La Ciencia y sus<br><em style="color:var(--gold)">Límites Éticos</em></h2>
+    </div>
+
+    <div class="section-divider" style="opacity:0.15">
+      <div class="divider-line"></div>
+      <div class="divider-diamond"></div>
+      <div class="divider-line"></div>
+    </div>
+
+    <!-- QUOTE BLOCK -->
+    <blockquote class="conclusion-quote">
+      "Entre los tres temas, todos llevan como común denominador la pregunta de hasta qué punto es ético llegar con la ciencia, ya que el avance en el pasado ha significado no solo el sufrimiento humano sino también el sacrificio de numerosos embriones animales e incluso, por el atractivo de traer a la vida animales ya extintos que podrían afectar el ecosistema que ha evolucionado hasta la actualidad de una manera que exista un equilibrio en cadenas alimenticias y espacios en ecosistemas."
+    </blockquote>
+
+    <p class="conclusion-body" style="margin-bottom:1.5rem;">
+      Con esto en consideración, se puede concluir que <strong style="color:rgba(255,255,255,0.85);">la ciencia debe tener un límite que no sobrepase los valores que nos definen como sociedad</strong> y aprovechar la información que tenemos para mejorar la vida sin alterar a nuestro entorno.
+    </p>
+
+    <p class="conclusion-body" style="margin-bottom:2.5rem;">
+      Una aplicación que podría entrar en esta categoría, por ejemplo, podría ser <strong style="color:var(--gold)">enmendar el daño causado hacia especies en peligro de extinción por nuestra propia intervención humana</strong> por medio de rescate genético a través de los avances que permitieron rescatar a los animales como el lobo terrible.
+    </p>
+
+    <!-- Principles Grid -->
+    <div class="principle-grid">
+      <div class="principle-card">
+        <div class="principle-icon">🏺</div>
+        <div class="principle-title">Consentimiento y dignidad</div>
+        <div class="principle-text">El conocimiento no puede construirse sobre la vulneración de derechos fundamentales. La historia de Alejandría nos recuerda que los fines no siempre justifican los medios.</div>
+      </div>
+      <div class="principle-card">
+        <div class="principle-icon">🧬</div>
+        <div class="principle-title">Responsabilidad hacia la vida</div>
+        <div class="principle-text">La capacidad de crear o clonar vida no implica el derecho de hacerlo sin límites. El caso Dolly estableció que la instrumentalización animal tiene costos éticos reales.</div>
+      </div>
+      <div class="principle-card">
+        <div class="principle-icon">🌿</div>
+        <div class="principle-title">Respeto al equilibrio ecológico</div>
+        <div class="principle-text">Los ecosistemas son sistemas complejos que evolucionaron durante milenios. Intervenir en ellos con organismos diseñados requiere humildad ante la incertidumbre.</div>
+      </div>
+      <div class="principle-card">
+        <div class="principle-icon">🔬</div>
+        <div class="principle-title">Ciencia al servicio del bien</div>
+        <div class="principle-text">El poder biotecnológico debería dirigirse a reparar los daños que hemos causado: rescate genético, conservación de biodiversidad, medicina regenerativa responsable.</div>
+      </div>
+    </div>
+
+    <!-- Common thread -->
+    <div style="margin-top:3rem;padding:2rem;background:rgba(201,168,76,0.07);border:1px solid rgba(201,168,76,0.2);border-radius:16px;">
+      <div style="font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;opacity:0.8;">Hilo conductor</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;text-align:center;">
+        <div>
+          <div style="font-family:'Playfair Display',serif;font-size:1rem;color:rgba(255,255,255,0.8);margin-bottom:0.3rem;">Egipto &amp; Alejandría</div>
+          <div style="font-size:0.75rem;color:rgba(255,255,255,0.35);">Falta de consentimiento</div>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:1.2rem;opacity:0.5">→</div>
+        <div>
+          <div style="font-family:'Playfair Display',serif;font-size:1rem;color:rgba(255,255,255,0.8);margin-bottom:0.3rem;">Oveja Dolly</div>
+          <div style="font-size:0.75rem;color:rgba(255,255,255,0.35);">Instrumentalización de la vida</div>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:1.2rem;opacity:0.5">→</div>
+        <div>
+          <div style="font-family:'Playfair Display',serif;font-size:1rem;color:rgba(255,255,255,0.8);margin-bottom:0.3rem;">Biología Sintética</div>
+          <div style="font-size:0.75rem;color:rgba(255,255,255,0.35);">Soberbia biotecnológica</div>
+        </div>
+      </div>
+      <div style="margin-top:1.5rem;text-align:center;font-size:0.88rem;color:rgba(255,255,255,0.4);line-height:1.7;">
+        Los tres casos comparten una pregunta fundamental: <br>
+        <em style="color:var(--gold);font-family:'Playfair Display',serif;">¿Hasta dónde puede llegar la ciencia sin perder su humanidad?</em>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section style="background:#080814;padding:4rem 2rem 2rem;border-top:1px solid rgba(201,168,76,0.12);">
+  <div style="max-width:900px;margin:0 auto;">
+    <div style="display:flex;align-items:center;gap:1rem;margin-bottom:2rem;">
+      <span style="font-size:0.68rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);opacity:0.7;">Referencias bibliográficas</span>
+      <span style="flex:1;height:1px;background:rgba(201,168,76,0.15);display:block"></span>
+    </div>
+    <ol style="list-style:none;padding:0;display:flex;flex-direction:column;gap:0.85rem;">
+      <li style="display:flex;gap:0.75rem;font-size:0.78rem;line-height:1.65;color:rgba(255,255,255,0.42);"><span style="color:rgba(201,168,76,0.4);min-width:1.4rem;font-family:'Playfair Display',serif;">1.</span><span>Barany, E. H. (2016). <em style="color:rgba(255,255,255,0.55);">The Rise and Fall of Human Dissection in Hellenistic Alexandria.</em> Portland State University, Young Historians Conference.</span></li>
+      <li style="display:flex;gap:0.75rem;font-size:0.78rem;line-height:1.65;color:rgba(255,255,255,0.42);"><span style="color:rgba(201,168,76,0.4);min-width:1.4rem;font-family:'Playfair Display',serif;">2.</span><span>Colossal Biosciences. (2026). <em style="color:rgba(255,255,255,0.55);">Oversight &amp; Safeguards — Ethics at Colossal Biosciences.</em></span></li>
+      <li style="display:flex;gap:0.75rem;font-size:0.78rem;line-height:1.65;color:rgba(255,255,255,0.42);"><span style="color:rgba(201,168,76,0.4);min-width:1.4rem;font-family:'Playfair Display',serif;">3.</span><span>Ghoneim, L. (2017, 5 de noviembre). <em style="color:rgba(255,255,255,0.55);">Herophilus and Erasistratus: The Butchers of Alexandria.</em> Bibliotheca Alexandrina, SCIplanet.</span></li>
+      <li style="display:flex;gap:0.75rem;font-size:0.78rem;line-height:1.65;color:rgba(255,255,255,0.42);"><span style="color:rgba(201,168,76,0.4);min-width:1.4rem;font-family:'Playfair Display',serif;">4.</span><span>Jácome, M., Quintero, A., &amp; Rojas, G. (2026). <em style="color:rgba(255,255,255,0.55);">Bioética y Biotecnología: Los límites de la ciencia y la dignidad humana</em> [Presentación de clase en PDF]. Universidad de las Américas.</span></li>
+      <li style="display:flex;gap:0.75rem;font-size:0.78rem;line-height:1.65;color:rgba(255,255,255,0.42);"><span style="color:rgba(201,168,76,0.4);min-width:1.4rem;font-family:'Playfair Display',serif;">5.</span><span>Meaney, J. (2025, 15 de abril). <em style="color:rgba(255,255,255,0.55);">The Bioethics of De-Extinction.</em> The National Catholic Bioethics Center.</span></li>
+      <li style="display:flex;gap:0.75rem;font-size:0.78rem;line-height:1.65;color:rgba(255,255,255,0.42);"><span style="color:rgba(201,168,76,0.4);min-width:1.4rem;font-family:'Playfair Display',serif;">6.</span><span>Ord, S. (2022). <em style="color:rgba(255,255,255,0.55);">How De-Extinction Works: Methods, Examples and Step-by-Step Process.</em> Colossal Biosciences.</span></li>
+      <li style="display:flex;gap:0.75rem;font-size:0.78rem;line-height:1.65;color:rgba(255,255,255,0.42);"><span style="color:rgba(201,168,76,0.4);min-width:1.4rem;font-family:'Playfair Display',serif;">7.</span><span>Romero Reverón, R. (2015). Herophilos, the great anatomist of antiquity. <em style="color:rgba(255,255,255,0.55);">Anatomy, 9</em>(2), 108–111.</span></li>
+      <li style="display:flex;gap:0.75rem;font-size:0.78rem;line-height:1.65;color:rgba(255,255,255,0.42);"><span style="color:rgba(201,168,76,0.4);min-width:1.4rem;font-family:'Playfair Display',serif;">8.</span><span>Stiefel, M., Shaner, A., &amp; Schaefer, S. D. (2006). The Edwin Smith Papyrus: the birth of analytical thinking in medicine and otolaryngology. <em style="color:rgba(255,255,255,0.55);">Laryngoscope, 116</em>(2), 182–188.</span></li>
+      <li style="display:flex;gap:0.75rem;font-size:0.78rem;line-height:1.65;color:rgba(255,255,255,0.42);"><span style="color:rgba(201,168,76,0.4);min-width:1.4rem;font-family:'Playfair Display',serif;">9.</span><span>Wikipedia. (2026, 3 de junio). Dolly (sheep). <a href="https://en.wikipedia.org/wiki/Dolly_(sheep)" style="color:rgba(201,168,76,0.55);text-decoration:none;">https://en.wikipedia.org/wiki/Dolly_(sheep)</a></span></li>
+      <li style="display:flex;gap:0.75rem;font-size:0.78rem;line-height:1.65;color:rgba(255,255,255,0.42);"><span style="color:rgba(201,168,76,0.4);min-width:1.4rem;font-family:'Playfair Display',serif;">10.</span><span>[Fuente de Texto General]. (s.f.). <em style="color:rgba(255,255,255,0.55);">Paradigmas de la Experimentación Biológica y Médica: Desde las Prácticas de Disección en el Antiguo Egipto hasta la De-extinción Molecular.</em></span></li>
+    </ol>
+  </div>
+</section>
+<footer>
+  Autor: <span>Pablo Vinicio Hernández</span> &nbsp;·&nbsp; Infografía sobre ética en la experimentación biológica &nbsp;·&nbsp; <span>Biología &amp; Ética</span> &nbsp;·&nbsp; Contenido de carácter educativo
+</footer>
+
+<script>
+  // Reading progress bar
+  const bar = document.getElementById('readingBar');
+  window.addEventListener('scroll', () => {
+    const total = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (window.scrollY / total * 100) + '%';
+  });
+
+  // Intersection observer for section animations
+  const sections = document.querySelectorAll('.section');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add('visible');
+    });
+  }, { threshold: 0.1 });
+  sections.forEach(s => obs.observe(s));
+
+  // Active nav link highlighting
+  const navLinks = document.querySelectorAll('.nav-links a');
+  const sectionEls = document.querySelectorAll('section[id]');
+
+  const navObs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        navLinks.forEach(a => {
+          a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+        });
+      }
+    });
+  }, { threshold: 0.4 });
+
+  sectionEls.forEach(s => navObs.observe(s));
+
+  // Stagger cards within visible sections
+  const cards = document.querySelectorAll('.info-card, .stat-card, .principle-card');
+  const cardObs = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }, 80 * (Array.from(cards).indexOf(entry.target) % 4));
+        cardObs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  cards.forEach(c => {
+    c.style.opacity = '0';
+    c.style.transform = 'translateY(20px)';
+    c.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    cardObs.observe(c);
+  });
+</script>
+</body>
+</html>
